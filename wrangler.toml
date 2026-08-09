@@ -1,5 +1,14 @@
+# Workers Static Assets + thin Worker for canonical host redirects (www → apex, http → https)
 name = "tesorocrypto-com-v1"
+main = "src/worker.ts"
 compatibility_date = "2026-06-01"
+workers_dev = false
+preview_urls = false
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "force-trailing-slash"
+# Required so Host-based redirects run before static HTML is served for /
+run_worker_first = true

@@ -16,7 +16,7 @@
   }
 
   body {
-    @apply bg-zinc-950 text-zinc-200 antialiased;
+    @apply bg-zinc-950 text-zinc-200 antialiased overflow-x-hidden;
     font-family: 'Inter', system-ui, sans-serif;
   }
 }
@@ -29,7 +29,7 @@
   }
 
   .section-header {
-    @apply text-[3.25rem] leading-[1.05] font-bold tracking-[-0.04em];
+    @apply text-[clamp(2rem,8vw,3.25rem)] leading-[1.05] font-bold tracking-[-0.04em];
   }
 
   .gold-gradient {
@@ -60,7 +60,13 @@
     background-image: linear-gradient(rgba(9, 9, 11, 0.65), rgba(9, 9, 11, 0.88)), url('https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/9359f4df-e8a3-4e6a-8505-1ed0fb40f700/public');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
+    background-attachment: scroll;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-bg {
+      background-attachment: fixed;
+    }
   }
 
   .reason-card {
