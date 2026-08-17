@@ -1,2 +1,0 @@
-# Path-level canonical URL enforcement (host www→apex is handled in src/worker.ts)
-/index.html / 301

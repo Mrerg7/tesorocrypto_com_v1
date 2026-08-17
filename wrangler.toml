@@ -9,6 +9,5 @@ preview_urls = false
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-html_handling = "force-trailing-slash"
 # Required so Host-based redirects run before static HTML is served for /
 run_worker_first = true

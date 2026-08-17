@@ -1,42 +1,15 @@
+import { canonicalLocation, canonicalRedirectResponse } from './canonical';
+
 /**
  * Canonical host / path enforcement for static assets.
  * Runs before assets (run_worker_first) so www/http/index.html variants 301 to
  * https://tesorocrypto.com/ instead of serving duplicate HTML that GSC reports as
- * "Alternate page with proper canonical tag".
+ * "Alternate page with proper canonical tag" or "Page with redirect".
  */
-const CANONICAL_ORIGIN = 'https://tesorocrypto.com';
-const CANONICAL_HOST = 'tesorocrypto.com';
 const NOT_FOUND_PATHS = new Set(['/404', '/404/', '/404.html']);
 
 interface Env {
   ASSETS: Fetcher;
-}
-
-function getCanonicalRedirect(request: Request): string | null {
-  const url = new URL(request.url);
-  const canonical = new URL(url.pathname + url.search, CANONICAL_ORIGIN);
-  let needsRedirect = false;
-
-  if (url.protocol === 'http:' || url.hostname.toLowerCase() === `www.${CANONICAL_HOST}`) {
-    needsRedirect = true;
-  }
-
-  if (canonical.pathname === '/index.html' || canonical.pathname === '/index.html/') {
-    canonical.pathname = '/';
-    needsRedirect = true;
-  }
-
-  if (
-    !NOT_FOUND_PATHS.has(canonical.pathname) &&
-    canonical.pathname !== '/' &&
-    !canonical.pathname.endsWith('/') &&
-    !/\.\w+$/.test(canonical.pathname)
-  ) {
-    canonical.pathname += '/';
-    needsRedirect = true;
-  }
-
-  return needsRedirect ? canonical.toString() : null;
 }
 
 async function notFoundResponse(request: Request, env: Env): Promise<Response> {
@@ -60,11 +33,22 @@ export default {
       return notFoundResponse(request, env);
     }
 
-    const redirectUrl = getCanonicalRedirect(request);
-    if (redirectUrl) {
-      return Response.redirect(redirectUrl, 301);
+    const location = canonicalLocation(url);
+    if (location) return canonicalRedirectResponse(location);
+
+    const response = await env.ASSETS.fetch(request);
+    const headers = new Headers(response.headers);
+    headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+
+    // Never noindex successful HTML — Search Console treats X-Robots-Tag: noindex as an exclusion.
+    if (response.status === 200 && headers.get('content-type')?.includes('text/html')) {
+      headers.delete('X-Robots-Tag');
     }
 
-    return env.ASSETS.fetch(request);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
   },
 } satisfies ExportedHandler<Env>;

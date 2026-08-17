@@ -3,7 +3,7 @@ export const SITE = {
   title: 'Tesorocrypto.com • Crypto Treasure | Premium Domain for Sale',
   description:
     'Tesorocrypto.com — The premium .com domain meaning "Crypto Treasure". A powerful, brandable asset for the next generation of wealth-building platforms in cryptocurrency, DeFi, and digital assets. Now available for acquisition.',
-  url: 'https://tesorocrypto.com',
+  url: 'https://tesorocrypto.com/',
   locale: 'en_US',
   acquisitionEmail: 'sales@desertrich.com',
   updated: '2026-06-01',
