@@ -1,0 +1,48 @@
+---
+import { ACQUISITION_MAILTO, PRICE_LABEL, SITE } from '../consts';
+---
+
+<div
+  id="sticky-cta"
+  class="fixed bottom-0 left-0 right-0 z-50 md:hidden translate-y-full opacity-0 transition-all duration-300 border-t border-amber-500/30 bg-zinc-950/95 backdrop-blur-md"
+  aria-label="Quick acquisition actions"
+>
+  <div class="px-4 py-3 flex items-center gap-3">
+    <div class="flex-1 min-w-0">
+      <div class="text-xs uppercase tracking-widest text-zinc-400 truncate max-[400px]:hidden">{SITE.name}</div>
+      <div class="text-sm font-semibold text-white truncate">
+        {PRICE_LABEL}<span class="max-[360px]:hidden"> USD</span>
+      </div>
+    </div>
+    <a
+      href="#contact"
+      class="min-h-11 px-4 py-2.5 text-sm font-semibold rounded-full border border-white/25 text-white shrink-0 inline-flex items-center"
+    >
+      Inquire
+    </a>
+    <a
+      href={ACQUISITION_MAILTO}
+      class="min-h-11 px-4 py-2.5 text-sm font-bold rounded-full gold-glow text-zinc-950 shrink-0 inline-flex items-center gap-1.5 no-underline"
+    >
+      Buy Now
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+      </svg>
+    </a>
+  </div>
+</div>
+
+<script>
+  const bar = document.getElementById('sticky-cta');
+  if (bar) {
+    const toggle = () => {
+      if (window.scrollY > 420) {
+        bar.classList.remove('translate-y-full', 'opacity-0');
+      } else {
+        bar.classList.add('translate-y-full', 'opacity-0');
+      }
+    };
+    toggle();
+    window.addEventListener('scroll', toggle, { passive: true });
+  }
+</script>

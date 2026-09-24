@@ -1,0 +1,6 @@
+Contact: mailto:sales@desertrich.com
+Expires: 2027-09-24T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://tesorocrypto.com/.well-known/security.txt
+Policy: https://tesorocrypto.com/
+Acknowledgments: https://github.com/Mrerg7/tesorocrypto_com_v1

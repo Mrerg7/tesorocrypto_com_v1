@@ -1,4 +1,4 @@
-import { canonicalLocation, canonicalRedirectResponse } from './canonical';
+import { CANONICAL_HOST, canonicalLocation, canonicalRedirectResponse } from './canonical';
 
 /**
  * Canonical host / path enforcement for static assets.
@@ -7,6 +7,11 @@ import { canonicalLocation, canonicalRedirectResponse } from './canonical';
  * "Alternate page with proper canonical tag" or "Page with redirect".
  */
 const NOT_FOUND_PATHS = new Set(['/404', '/404/', '/404.html']);
+
+/** Host-level aliases so legacy/shared sitemap URLs resolve without a second hop. */
+const PATH_ALIASES: Record<string, string> = {
+  '/sitemap.xml': '/sitemap-index.xml',
+};
 
 interface Env {
   ASSETS: Fetcher;
@@ -25,12 +30,35 @@ async function notFoundResponse(request: Request, env: Env): Promise<Response> {
   });
 }
 
+/** Dotfiles are not always served from the asset store — expose /.well-known/security.txt explicitly. */
+async function securityTxtResponse(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  const assetResponse = await env.ASSETS.fetch(new Request(new URL('/security.txt', url.origin), request));
+  if (!assetResponse.ok) return assetResponse;
+  return new Response(assetResponse.body, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'public, max-age=3600',
+    },
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
     if (NOT_FOUND_PATHS.has(url.pathname)) {
       return notFoundResponse(request, env);
+    }
+
+    if (url.pathname === '/.well-known/security.txt') {
+      return securityTxtResponse(request, env);
+    }
+
+    const alias = PATH_ALIASES[url.pathname];
+    if (alias) {
+      return canonicalRedirectResponse(new URL(alias + url.search, `https://${CANONICAL_HOST}`).toString());
     }
 
     const location = canonicalLocation(url);

@@ -1,0 +1,17 @@
+/* TEAM */
+Owner: Desert Rich
+Contact: sales@desertrich.com
+Location: Phoenix, Arizona, USA
+
+/* SITE */
+Title: Tesorocrypto.com — Premium Domain Acquisition
+Description: Premium .com domain meaning "Crypto Treasure", available for acquisition at $27,500 USD.
+Language: en-US
+Doctype: HTML5
+Markup: Astro 5 + Tailwind CSS
+Hosting: Cloudflare Workers (static assets, edge)
+Registrar: Cloudflare Registrar
+Last updated: 2026-09-24
+
+/* HTTPS */
+https://tesorocrypto.com

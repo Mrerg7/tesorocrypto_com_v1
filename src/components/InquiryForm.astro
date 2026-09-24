@@ -1,0 +1,179 @@
+---
+import { SITE } from '../consts';
+
+const budgetOptions = [
+  '$27,500 — list price',
+  '$20,000 – $27,500',
+  'Under $20,000',
+  'Installments / lease-to-own',
+  'Flexible — let\'s discuss',
+];
+
+const useCaseOptions = [
+  'Crypto exchange or brokerage',
+  'DeFi protocol or yield platform',
+  'NFT marketplace or digital collectibles',
+  'Crypto education or media',
+  'Wealth management or investment fund',
+  'Web3 gaming or play-to-earn',
+  'Investment / portfolio',
+  'Other',
+];
+---
+
+<form id="inquiry-form" class="space-y-4" novalidate>
+  <input
+    type="text"
+    name="company"
+    id="inq-company"
+    tabindex="-1"
+    autocomplete="off"
+    class="hidden"
+    aria-hidden="true"
+  />
+
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div>
+      <label for="inq-name" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">Name</label>
+      <input
+        id="inq-name"
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder="Your name"
+        class="w-full min-h-12 px-4 py-3 rounded-xl bg-black/60 border border-zinc-700 text-white placeholder:text-zinc-500 focus:border-amber-400/70 focus:outline-none transition-colors"
+      />
+    </div>
+    <div>
+      <label for="inq-email" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">Email</label>
+      <input
+        id="inq-email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="you@company.com"
+        class="w-full min-h-12 px-4 py-3 rounded-xl bg-black/60 border border-zinc-700 text-white placeholder:text-zinc-500 focus:border-amber-400/70 focus:outline-none transition-colors"
+      />
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-4">
+    <div>
+      <label for="inq-use" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">Intended use</label>
+      <select
+        id="inq-use"
+        name="useCase"
+        class="w-full min-h-12 px-4 py-3 rounded-xl bg-black/60 border border-zinc-700 text-white focus:border-amber-400/70 focus:outline-none transition-colors"
+      >
+        {
+          useCaseOptions.map((option) => (
+            <option value={option} class="bg-black">
+              {option}
+            </option>
+          ))
+        }
+      </select>
+    </div>
+    <div>
+      <label for="inq-budget" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">Offer / structure</label>
+      <select
+        id="inq-budget"
+        name="budget"
+        class="w-full min-h-12 px-4 py-3 rounded-xl bg-black/60 border border-zinc-700 text-white focus:border-amber-400/70 focus:outline-none transition-colors"
+      >
+        {
+          budgetOptions.map((option) => (
+            <option value={option} class="bg-black">
+              {option}
+            </option>
+          ))
+        }
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="inq-message" class="block text-xs uppercase tracking-widest text-zinc-400 mb-1.5">
+      Message <span class="normal-case tracking-normal">(optional)</span>
+    </label>
+    <textarea
+      id="inq-message"
+      name="message"
+      rows="3"
+      placeholder="Timeline, structure preference, questions…"
+      class="w-full px-4 py-3 rounded-xl bg-black/60 border border-zinc-700 text-white placeholder:text-zinc-500 focus:border-amber-400/70 focus:outline-none transition-colors resize-y"
+    ></textarea>
+  </div>
+
+  <p id="inq-error" class="hidden text-sm text-rose-400" role="alert"></p>
+
+  <button
+    type="submit"
+    class="w-full min-h-12 inline-flex items-center justify-center gap-3 px-8 py-4 gold-glow text-zinc-950 font-bold rounded-3xl hover:brightness-110 active:brightness-95 transition-all shadow-xl shadow-amber-400/25"
+  >
+    <span>Send Confidential Inquiry</span>
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+    </svg>
+  </button>
+
+  <p class="text-center text-xs text-zinc-400 tracking-wide">
+    Opens your email client pre-filled · Or write <span set:html={'sales&#64;desertrich.com'} /> directly
+  </p>
+  <p class="text-center text-xs text-zinc-400">
+    Confidential response · Escrow.com protected transfer · {SITE.location}
+  </p>
+</form>
+
+<script>
+  const form = document.getElementById('inquiry-form') as HTMLFormElement | null;
+  const errorEl = document.getElementById('inq-error');
+
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      if (errorEl) {
+        errorEl.classList.add('hidden');
+        errorEl.textContent = '';
+      }
+
+      const data = new FormData(form);
+      const company = String(data.get('company') ?? '');
+      if (company) return;
+
+      const name = String(data.get('name') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (errorEl) {
+          errorEl.textContent = 'Please enter your name and a valid email address.';
+          errorEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const subject = 'Acquisition Inquiry: tesorocrypto.com';
+      const body = [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        `Intended use: ${data.get('useCase') ?? ''}`,
+        `Offer / structure: ${data.get('budget') ?? ''}`,
+        '',
+        'Message:',
+        String(data.get('message') ?? '').trim() || '(not provided)',
+        '',
+        '— Sent from tesorocrypto.com',
+      ].join('\n');
+
+      const address = ['sales', 'desertrich.com'].join('@');
+      window.location.href = `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+  }
+</script>

@@ -15,7 +15,8 @@ const { title, description } = Astro.props;
   <head>
     <SEO title={title} description={description} path={Astro.url.pathname} />
   </head>
-  <body class="overflow-x-hidden">
+  <body class="overflow-x-hidden pb-14 md:pb-0">
+    <a href="#main" class="skip-link">Skip to main content</a>
     <slot />
   </body>
 </html>

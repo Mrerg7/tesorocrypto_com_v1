@@ -11,8 +11,8 @@ import { ACQUISITION_MAILTO } from '../consts';
           <i class="fa-solid fa-gem text-zinc-950 text-lg"></i>
         </div>
         <div class="min-w-0">
-          <span class="font-display text-lg sm:text-2xl font-semibold tracking-tighter gold-gradient">Tesorocrypto</span>
-          <span class="text-xs font-mono text-zinc-500 align-super ml-0.5">.com</span>
+          <span class="font-display text-lg sm:text-2xl font-semibold tracking-tighter gold-gradient max-[400px]:text-base max-[340px]:hidden">Tesorocrypto</span>
+          <span class="text-xs font-mono text-zinc-400 align-super ml-0.5 max-[400px]:hidden">.com</span>
         </div>
       </a>
 
@@ -22,11 +22,12 @@ import { ACQUISITION_MAILTO } from '../consts';
         <a href="#opportunity" class="nav-link text-zinc-300 hover:text-white no-underline">The Opportunity</a>
         <a href="#why-premium" class="nav-link text-zinc-300 hover:text-white no-underline">Why Premium</a>
         <a href="#use-cases" class="nav-link text-zinc-300 hover:text-white no-underline">Perfect For</a>
+        <a href="#faq" class="nav-link text-zinc-300 hover:text-white no-underline">FAQ</a>
       </div>
 
       <!-- CTA Buttons -->
       <div class="flex items-center gap-x-3">
-        <a href="#acquire"
+        <a href="#contact"
            class="hidden sm:inline-flex items-center min-h-12 px-5 py-2.5 text-sm font-semibold rounded-3xl border border-zinc-700 hover:bg-zinc-900 transition-colors text-zinc-300 no-underline">
           Acquisition
         </a>
@@ -48,6 +49,7 @@ import { ACQUISITION_MAILTO } from '../consts';
 <script>
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => {
+    if (!nav) return;
     if (window.scrollY > 30) {
       nav.classList.add('nav-scrolled', 'shadow-xl');
     } else {
@@ -66,6 +68,8 @@ import { ACQUISITION_MAILTO } from '../consts';
         <a href="#opportunity" class="py-4 border-b border-zinc-800 text-zinc-200 no-underline">The Opportunity</a>
         <a href="#why-premium" class="py-4 border-b border-zinc-800 text-zinc-200 no-underline">Why Premium</a>
         <a href="#use-cases" class="py-4 border-b border-zinc-800 text-zinc-200 no-underline">Perfect For</a>
+        <a href="#faq" class="py-4 border-b border-zinc-800 text-zinc-200 no-underline">FAQ</a>
+        <a href="#contact" class="py-4 border-b border-zinc-800 text-zinc-200 no-underline">Contact</a>
         <div class="pt-8">
           <a href="${document.querySelector('a[href^="mailto:"]')?.getAttribute('href') || '#'}"
              class="block w-full py-4 gold-glow text-zinc-950 rounded-3xl font-semibold text-center no-underline">

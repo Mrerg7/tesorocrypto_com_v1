@@ -1,5 +1,6 @@
 ---
-import { SITE } from '../consts';
+import { getEntry } from 'astro:content';
+import { FAVICON, OG_IMAGE, SITE } from '../consts';
 
 interface Props {
   title?: string;
@@ -14,99 +15,125 @@ const {
 } = Astro.props;
 
 const canonical = new URL(path, SITE.url).href;
+const homeUrl = SITE.url.endsWith('/') ? SITE.url : `${SITE.url}/`;
 
-const OG_IMAGE = `https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/9359f4df-e8a3-4e6a-8505-1ed0fb40f700/public`;
+const siteEntry = await getEntry('site', 'default');
+const faq = siteEntry?.data.faq ?? [];
+
+const fontsHref =
+  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap';
+
+const faCss = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
 
 const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': `${homeUrl}#website`,
     name: SITE.name,
-    url: SITE.url,
+    url: homeUrl,
     description,
-    inLanguage: 'en-US',
+    inLanguage: SITE.language,
+    datePublished: SITE.published,
+    dateModified: SITE.updated,
+    publisher: {
+      '@type': 'Organization',
+      name: 'Desert Rich',
+      url: homeUrl,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${canonical}#webpage`,
+    url: canonical,
+    name: title,
+    description,
+    inLanguage: SITE.language,
+    datePublished: SITE.published,
+    dateModified: SITE.updated,
+    isPartOf: { '@id': `${homeUrl}#website` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: OG_IMAGE,
+      width: 1200,
+      height: 630,
+      contentUrl: OG_IMAGE,
+    },
+    breadcrumb: { '@id': `${canonical}#breadcrumb` },
+    about: {
+      '@type': 'Thing',
+      name: 'tesorocrypto.com premium domain',
+      alternateName: 'Crypto Treasure domain',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    '@id': `${canonical}#breadcrumb`,
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Home',
+        item: homeUrl,
+      },
+    ],
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: `${SITE.name} — Premium Domain Name`,
+    '@id': `${homeUrl}#product`,
+    name: 'tesorocrypto.com — Premium Domain Name',
     description,
-    url: SITE.url,
+    url: homeUrl,
+    image: [OG_IMAGE],
     category: 'Domain Name',
     brand: {
       '@type': 'Brand',
-      name: SITE.name,
+      name: 'tesorocrypto.com',
     },
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Domain name', value: 'tesorocrypto.com' },
+      { '@type': 'PropertyValue', name: 'TLD', value: '.com' },
+      { '@type': 'PropertyValue', name: 'Meaning', value: 'Crypto Treasure' },
+      { '@type': 'PropertyValue', name: 'Status', value: 'Available for acquisition' },
+    ],
     offers: {
       '@type': 'Offer',
-      url: SITE.url,
-      price: '27500.00',
-      priceCurrency: 'USD',
+      '@id': `${homeUrl}#offer`,
+      url: homeUrl,
+      price: String(SITE.price),
+      priceCurrency: SITE.priceCurrency,
       availability: 'https://schema.org/InStock',
-      priceValidUntil: '2027-12-31',
+      priceValidUntil: SITE.priceValidUntil,
+      itemCondition: 'https://schema.org/NewCondition',
+      eligibleTransactionType: 'https://schema.org/Trade',
+      description: `List price $${SITE.price.toLocaleString('en-US')} USD. Serious offers considered; Escrow.com protected transfer.`,
       seller: {
         '@type': 'Organization',
         name: 'Desert Rich',
         email: SITE.acquisitionEmail,
-      },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-        returnMethod: 'https://schema.org/ReturnByMail',
-        applicableCountry: 'US',
-        merchantReturnDays: 0,
-      },
-      shippingDetails: {
-        '@type': 'OfferShippingDetails',
-        shippingRate: {
-          '@type': 'MonetaryAmount',
-          value: 0,
-          currency: 'USD',
-        },
-        deliveryTime: {
-          '@type': 'ShippingDeliveryTime',
-          handlingTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 1,
-            maxValue: 3,
-            unitCode: 'd',
-          },
-          transitTime: {
-            '@type': 'QuantitativeValue',
-            minValue: 0,
-            maxValue: 0,
-            unitCode: 'd',
-          },
-        },
-        shippingDestination: {
-          '@type': 'DefinedRegion',
-          addressCountry: 'US',
-        },
+        url: homeUrl,
       },
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: 5,
-      bestRating: 5,
-      reviewCount: 1,
-    },
-    review: {
-      '@type': 'Review',
-      author: {
-        '@type': 'Organization',
-        name: SITE.name,
-      },
-      reviewBody:
-        'Premium domain meaning "Crypto Treasure" — the definitive brand for cryptocurrency, DeFi, and digital asset platforms. Cross-cultural, memorable, and brand-ready.',
-    },
-    image: OG_IMAGE,
   },
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: SITE.name,
-    url: SITE.url,
-    logo: OG_IMAGE,
+    '@id': `${homeUrl}#organization`,
+    name: 'Desert Rich',
+    alternateName: SITE.name,
+    url: homeUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: OG_IMAGE,
+      width: 1200,
+      height: 630,
+    },
+    image: OG_IMAGE,
+    sameAs: SITE.sameAs,
+    areaServed: 'Worldwide',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'sales',
@@ -114,6 +141,22 @@ const jsonLd = [
       availableLanguage: 'English',
     },
   },
+  ...(faq.length > 0
+    ? [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faq.map((item) => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
+            },
+          })),
+        },
+      ]
+    : []),
 ];
 ---
 
@@ -122,9 +165,42 @@ const jsonLd = [
 <link rel="canonical" href={canonical} />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow" />
+<meta
+  name="robots"
+  content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+/>
 <meta name="google-site-verification" content="eRafdPnnkpaz8dMS1dLwfyDfijek3uduJqetTpgqOBM" />
 <meta name="theme-color" content="#09090b" />
+<meta name="generator" content={Astro.generator} />
+<meta name="author" content="Desert Rich" />
+<meta name="rating" content="general" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+<link rel="author" href="/humans.txt" />
+<link rel="describedby" type="text/markdown" href="/llms.txt" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://imagedelivery.net" />
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+<link rel="preload" as="style" href={fontsHref} />
+<link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
+<noscript>
+  <link rel="stylesheet" href={fontsHref} />
+</noscript>
+<link rel="preload" as="image" href={OG_IMAGE} fetchpriority="high" />
+<link
+  rel="stylesheet"
+  href={faCss}
+  media="print"
+  onload="this.media='all'"
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+<noscript>
+  <link rel="stylesheet" href={faCss} crossorigin="anonymous" referrerpolicy="no-referrer" />
+</noscript>
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE.name} />
@@ -134,6 +210,7 @@ const jsonLd = [
 <meta property="og:locale" content={SITE.locale} />
 <meta property="og:image" content={OG_IMAGE} />
 <meta property="og:image:secure_url" content={OG_IMAGE} />
+<meta property="og:image:type" content="image/png" />
 <meta property="og:image:alt" content={`${SITE.name} — Premium domain 'Crypto Treasure' for cryptocurrency and digital asset platforms`} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -144,13 +221,7 @@ const jsonLd = [
 <meta name="twitter:image" content={OG_IMAGE} />
 <meta name="twitter:image:alt" content={`${SITE.name} — Premium domain 'Crypto Treasure' for cryptocurrency and digital asset platforms`} />
 
-<link rel="icon" href="https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/89284080-a6a5-4d38-eb47-da6077cd6300/public" />
-<link rel="apple-touch-icon" href="https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/89284080-a6a5-4d38-eb47-da6077cd6300/public" />
-<link
-  rel="stylesheet"
-  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-  crossorigin="anonymous"
-  referrerpolicy="no-referrer"
-/>
+<link rel="icon" href={FAVICON} />
+<link rel="apple-touch-icon" href={FAVICON} />
 
 <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
