@@ -1,28 +1,41 @@
 ---
 import { ACQUISITION_MAILTO } from '../consts';
+import type { IconName } from '../lib/icons';
+import Icon from './Icon.astro';
 
 interface Props {
   label: string;
   variant?: 'accent' | 'outline' | 'white';
   class?: string;
-  icon?: string;
+  icon?: IconName;
+  href?: string;
 }
 
-const { label, variant = 'accent', class: className = '', icon } = Astro.props;
+const {
+  label,
+  variant = 'accent',
+  class: className = '',
+  icon,
+  href = ACQUISITION_MAILTO,
+} = Astro.props;
 
-const baseClasses = 'inline-flex items-center justify-center gap-x-3 min-h-12 px-9 py-4 font-semibold text-lg rounded-3xl transition-all group no-underline';
+const baseClasses =
+  'inline-flex items-center justify-center gap-x-2.5 min-h-12 px-7 sm:px-8 py-3.5 sm:py-4 font-semibold text-base sm:text-lg rounded-3xl transition-all group no-underline';
 
 const variantClasses: Record<string, string> = {
-  accent: 'gold-glow hover:brightness-110 active:brightness-95 text-zinc-950 shadow-xl shadow-amber-400/25 w-full sm:w-auto',
-  outline: 'border border-white/30 hover:bg-white/5 active:bg-white/10 text-white w-full sm:w-auto',
-  white: 'bg-white text-zinc-950 hover:bg-amber-50 active:bg-white shadow-xl w-full sm:w-auto',
+  accent:
+    'gold-glow hover:brightness-110 active:brightness-95 text-zinc-950 shadow-xl shadow-amber-400/20 w-full sm:w-auto',
+  outline:
+    'border border-white/30 hover:bg-white/5 active:bg-white/10 text-white w-full sm:w-auto',
+  white:
+    'bg-white text-zinc-950 hover:bg-amber-50 active:bg-white shadow-xl w-full sm:w-auto',
 };
 ---
 
 <a
-  href={ACQUISITION_MAILTO}
+  href={href}
   class={`${baseClasses} ${variantClasses[variant] || variantClasses.accent} ${className}`}
 >
   <span>{label}</span>
-  {icon && <i class={`fa-solid ${icon} group-active:scale-95 transition-transform`}></i>}
+  {icon && <Icon name={icon} class="w-4 h-4 shrink-0 group-active:scale-95 transition-transform" />}
 </a>

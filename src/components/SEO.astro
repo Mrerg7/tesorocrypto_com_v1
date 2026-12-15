@@ -1,206 +1,40 @@
 ---
-import { getEntry } from 'astro:content';
-import { FAVICON, OG_IMAGE, SITE } from '../consts';
+import { HERO_IMAGE, OG_IMAGE, SITE } from '../consts';
+import { getCanonicalUrl } from '../lib/canonical';
 
 interface Props {
   title?: string;
   description?: string;
   path?: string;
+  robots?: string;
+  jsonLd?: unknown;
+  preloadHero?: boolean;
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
   path = '/',
+  robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+  jsonLd,
+  preloadHero = false,
 } = Astro.props;
 
-const canonical = new URL(path, SITE.url).href;
-const homeUrl = SITE.url.endsWith('/') ? SITE.url : `${SITE.url}/`;
-
-const siteEntry = await getEntry('site', 'default');
-const faq = siteEntry?.data.faq ?? [];
-
-const fontsHref =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap';
-
-const faCss = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${homeUrl}#website`,
-    name: SITE.name,
-    url: homeUrl,
-    description,
-    inLanguage: SITE.language,
-    datePublished: SITE.published,
-    dateModified: SITE.updated,
-    publisher: {
-      '@type': 'Organization',
-      name: 'Desert Rich',
-      url: homeUrl,
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    '@id': `${canonical}#webpage`,
-    url: canonical,
-    name: title,
-    description,
-    inLanguage: SITE.language,
-    datePublished: SITE.published,
-    dateModified: SITE.updated,
-    isPartOf: { '@id': `${homeUrl}#website` },
-    primaryImageOfPage: {
-      '@type': 'ImageObject',
-      url: OG_IMAGE,
-      width: 1200,
-      height: 630,
-      contentUrl: OG_IMAGE,
-    },
-    breadcrumb: { '@id': `${canonical}#breadcrumb` },
-    about: {
-      '@type': 'Thing',
-      name: 'tesorocrypto.com premium domain',
-      alternateName: 'Crypto Treasure domain',
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    '@id': `${canonical}#breadcrumb`,
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: homeUrl,
-      },
-    ],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    '@id': `${homeUrl}#product`,
-    name: 'tesorocrypto.com — Premium Domain Name',
-    description,
-    url: homeUrl,
-    image: [OG_IMAGE],
-    category: 'Domain Name',
-    brand: {
-      '@type': 'Brand',
-      name: 'tesorocrypto.com',
-    },
-    additionalProperty: [
-      { '@type': 'PropertyValue', name: 'Domain name', value: 'tesorocrypto.com' },
-      { '@type': 'PropertyValue', name: 'TLD', value: '.com' },
-      { '@type': 'PropertyValue', name: 'Meaning', value: 'Crypto Treasure' },
-      { '@type': 'PropertyValue', name: 'Status', value: 'Available for acquisition' },
-    ],
-    offers: {
-      '@type': 'Offer',
-      '@id': `${homeUrl}#offer`,
-      url: homeUrl,
-      price: String(SITE.price),
-      priceCurrency: SITE.priceCurrency,
-      availability: 'https://schema.org/InStock',
-      priceValidUntil: SITE.priceValidUntil,
-      itemCondition: 'https://schema.org/NewCondition',
-      eligibleTransactionType: 'https://schema.org/Trade',
-      description: `List price $${SITE.price.toLocaleString('en-US')} USD. Serious offers considered; Escrow.com protected transfer.`,
-      seller: {
-        '@type': 'Organization',
-        name: 'Desert Rich',
-        email: SITE.acquisitionEmail,
-        url: homeUrl,
-      },
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': `${homeUrl}#organization`,
-    name: 'Desert Rich',
-    alternateName: SITE.name,
-    url: homeUrl,
-    logo: {
-      '@type': 'ImageObject',
-      url: OG_IMAGE,
-      width: 1200,
-      height: 630,
-    },
-    image: OG_IMAGE,
-    sameAs: SITE.sameAs,
-    areaServed: 'Worldwide',
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'sales',
-      email: SITE.acquisitionEmail,
-      availableLanguage: 'English',
-    },
-  },
-  ...(faq.length > 0
-    ? [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: faq.map((item) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
-      ]
-    : []),
-];
+const canonical = getCanonicalUrl(path);
+const imageAlt =
+  'tesorocrypto.com — Crypto Treasure illustrative concept preview. Domain for sale; serious offers considered.';
 ---
 
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
 <link rel="canonical" href={canonical} />
+<link rel="alternate" type="text/plain" href={`${SITE.url}/llms.txt`} title="LLM site summary" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta
-  name="robots"
-  content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-/>
-<meta name="google-site-verification" content="eRafdPnnkpaz8dMS1dLwfyDfijek3uduJqetTpgqOBM" />
+<meta name="robots" content={robots} />
 <meta name="theme-color" content="#09090b" />
-<meta name="generator" content={Astro.generator} />
-<meta name="author" content="Desert Rich" />
-<meta name="rating" content="general" />
-<meta name="format-detection" content="telephone=no" />
-<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-<link rel="author" href="/humans.txt" />
-<link rel="describedby" type="text/markdown" href="/llms.txt" />
-<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site summary" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preconnect" href="https://imagedelivery.net" />
-<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-<link rel="preload" as="style" href={fontsHref} />
-<link rel="stylesheet" href={fontsHref} media="print" onload="this.media='all'" />
-<noscript>
-  <link rel="stylesheet" href={fontsHref} />
-</noscript>
-<link rel="preload" as="image" href={OG_IMAGE} fetchpriority="high" />
-<link
-  rel="stylesheet"
-  href={faCss}
-  media="print"
-  onload="this.media='all'"
-  crossorigin="anonymous"
-  referrerpolicy="no-referrer"
-/>
-<noscript>
-  <link rel="stylesheet" href={faCss} crossorigin="anonymous" referrerpolicy="no-referrer" />
-</noscript>
+<meta name="google-site-verification" content="eRafdPnnkpaz8dMS1dLwfyDfijek3uduJqetTpgqOBM" />
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={SITE.name} />
@@ -210,8 +44,7 @@ const jsonLd = [
 <meta property="og:locale" content={SITE.locale} />
 <meta property="og:image" content={OG_IMAGE} />
 <meta property="og:image:secure_url" content={OG_IMAGE} />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:alt" content={`${SITE.name} — Premium domain 'Crypto Treasure' for cryptocurrency and digital asset platforms`} />
+<meta property="og:image:alt" content={imageAlt} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 
@@ -219,9 +52,20 @@ const jsonLd = [
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={OG_IMAGE} />
-<meta name="twitter:image:alt" content={`${SITE.name} — Premium domain 'Crypto Treasure' for cryptocurrency and digital asset platforms`} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
-<link rel="icon" href={FAVICON} />
-<link rel="apple-touch-icon" href={FAVICON} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
 
-<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<link
+  rel="preload"
+  href="/fonts/space-grotesk-latin.woff2"
+  as="font"
+  type="font/woff2"
+  crossorigin
+/>
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+{preloadHero && <link rel="preload" as="image" href={HERO_IMAGE} fetchpriority="high" />}
+
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

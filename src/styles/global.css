@@ -1,3 +1,5 @@
+@import './fonts.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -21,16 +23,25 @@
     font-family: 'Inter', system-ui, sans-serif;
   }
 
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    overflow-wrap: anywhere;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
   summary::-webkit-details-marker {
     display: none;
   }
 
   a:focus-visible,
   button:focus-visible,
-  summary:focus-visible,
-  input:focus-visible,
-  select:focus-visible,
-  textarea:focus-visible {
+  summary:focus-visible {
     outline: 2px solid var(--gold);
     outline-offset: 2px;
   }
@@ -58,11 +69,12 @@
   }
 
   .section-header {
-    @apply text-[clamp(2rem,8vw,3.25rem)] leading-[1.05] font-bold tracking-[-0.04em];
+    @apply text-[2.1rem] sm:text-[2.75rem] md:text-[3.25rem] leading-[1.05] font-bold tracking-[-0.03em] sm:tracking-[-0.04em];
+    overflow-wrap: anywhere;
   }
 
   .gold-gradient {
-    background: linear-gradient(135deg, #f4c95f 0%, #fbbf24 50%, #f4c95f 100%);
+    background: linear-gradient(135deg, #f4c95f 0%, #fbbf24 50%, #fde68a 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -86,7 +98,7 @@
   }
 
   .hero-bg {
-    background-image: linear-gradient(rgba(9, 9, 11, 0.65), rgba(9, 9, 11, 0.88)), url('https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/9359f4df-e8a3-4e6a-8505-1ed0fb40f700/public');
+    background-image: linear-gradient(rgba(9, 9, 11, 0.78), rgba(9, 9, 11, 0.93)), url('/hero-treasure.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: scroll;
@@ -103,7 +115,7 @@
   }
 
   .reason-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
     box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
     border-color: rgba(244, 201, 95, 0.5);
   }

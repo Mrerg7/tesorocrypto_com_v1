@@ -1,29 +1,27 @@
 export const SITE = {
   name: 'tesorocrypto.com',
-  title: 'Tesorocrypto.com for Sale — Crypto Treasure Domain | $27,500',
+  title: 'tesorocrypto.com — Crypto Treasure Concept Preview (Domain for Sale)',
   description:
-    'Buy tesorocrypto.com — premium .com domain meaning "Crypto Treasure" for crypto, DeFi and digital-asset brands. $27,500 USD, escrow-protected. Inquire now.',
-  url: 'https://tesorocrypto.com/',
+    'Illustrative concept preview for tesorocrypto.com (Crypto Treasure) — a Spanish-led .com domain pairing tesoro with crypto for bilingual digital-asset literacy, custody reference, and archival concepts. Domain-only sale; serious offers considered.',
+  url: 'https://tesorocrypto.com',
   locale: 'en_US',
-  language: 'en-US',
   acquisitionEmail: 'sales@desertrich.com',
-  location: 'Phoenix, Arizona, USA',
-  updated: '2026-09-24',
-  published: '2026-06-01',
-  price: 27500,
-  priceCurrency: 'USD',
-  priceValidUntil: '2027-12-31',
-  sameAs: ['https://github.com/Mrerg7/tesorocrypto_com_v1'],
+  updated: '2026-12-14',
+  askingLine: 'Serious offers considered',
+  twin: {
+    domain: 'cryptotesoro.com',
+    url: 'https://cryptotesoro.com/',
+    label: 'CryptoTesoro.com',
+    summary:
+      'Tesorocrypto.com leads with tesoro—the word for treasure across Spanish, Italian, and Portuguese—before crypto. Its mirror domain, cryptotesoro.com, opens with the crypto category first. Acquiring both pairs both word orders under one roof.',
+  },
+  legalNotice:
+    'This website is an illustrative concept preview created solely to present the domain name tesorocrypto.com for acquisition (Serious offers considered; inquiries to sales@desertrich.com). This site is not an operating business and offers no services, accounts, wallets, custody, tokens, or products of any kind. It is unaffiliated with any company, exchange, protocol, institution, agency, website, or individual. All material here is illustrative content only and is not financial, tax, or legal advice, and not an offer of securities. Digital assets are volatile and involve material risk of loss. This is a domain-only sale covering the registration alone, closed through an escrow provider chosen by buyer and seller.',
 } as const;
 
-export const PRICE_LABEL = `$${SITE.price.toLocaleString('en-US')}`;
+export const OG_IMAGE = 'https://tesorocrypto.com/og-tesorocrypto-com.jpg';
 
-export const OG_IMAGE = `https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/9359f4df-e8a3-4e6a-8505-1ed0fb40f700/public`;
+export const HERO_IMAGE = '/hero-treasure.jpg';
 
-export const FAVICON = `https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/89284080-a6a5-4d38-eb47-da6077cd6300/public`;
-
-export const ACQUISITION_MAILTO = `mailto:${SITE.acquisitionEmail}?subject=${encodeURIComponent(
-  `${SITE.name} — Domain Acquisition Inquiry`,
-)}&body=${encodeURIComponent(
-  'Hello,\n\nI am interested in acquiring tesorocrypto.com. Please share availability, terms, and next steps.\n\n— ',
-)}`;
+export const ACQUISITION_MAILTO =
+  'mailto:sales@desertrich.com?subject=Offer%3A%20tesorocrypto.com';

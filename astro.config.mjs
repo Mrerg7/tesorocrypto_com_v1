@@ -10,6 +10,8 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    sitemap({
+      filter: (page) => !page.endsWith('/404/') && !page.endsWith('/404.html'),
+    }),
   ],
 });

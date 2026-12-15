@@ -1,48 +1,73 @@
 ---
-import { ACQUISITION_MAILTO, PRICE_LABEL, SITE } from '../consts';
+import { ACQUISITION_MAILTO, SITE } from '../consts';
 ---
 
 <div
   id="sticky-cta"
-  class="fixed bottom-0 left-0 right-0 z-50 md:hidden translate-y-full opacity-0 transition-all duration-300 border-t border-amber-500/30 bg-zinc-950/95 backdrop-blur-md"
-  aria-label="Quick acquisition actions"
+  class="fixed inset-x-0 bottom-0 z-40 lg:hidden translate-y-full transition-transform duration-300 ease-out"
+  inert
 >
-  <div class="px-4 py-3 flex items-center gap-3">
-    <div class="flex-1 min-w-0">
-      <div class="text-xs uppercase tracking-widest text-zinc-400 truncate max-[400px]:hidden">{SITE.name}</div>
-      <div class="text-sm font-semibold text-white truncate">
-        {PRICE_LABEL}<span class="max-[360px]:hidden"> USD</span>
+  <div
+    class="border-t border-amber-500/30 bg-zinc-950/95 backdrop-blur-md px-4 py-3 shadow-[0_-12px_40px_rgba(0,0,0,0.5)]"
+    style="padding-bottom: max(0.75rem, env(safe-area-inset-bottom));"
+  >
+    <div class="flex items-center gap-x-3">
+      <div class="min-w-0">
+        <div class="text-[0.7rem] font-mono uppercase tracking-[1px] text-zinc-400 truncate">{SITE.name}</div>
+        <div class="text-amber-300 font-semibold text-sm leading-tight truncate">
+          {SITE.askingLine}
+        </div>
       </div>
+      <a
+        href={ACQUISITION_MAILTO}
+        class="ml-auto shrink-0 inline-flex items-center justify-center gap-x-2 rounded-3xl gold-glow text-zinc-950 font-semibold px-5 py-3 text-sm shadow-lg shadow-amber-400/20 active:brightness-95 transition-all no-underline whitespace-nowrap"
+      >
+        Email inquiry
+      </a>
     </div>
-    <a
-      href="#contact"
-      class="min-h-11 px-4 py-2.5 text-sm font-semibold rounded-full border border-white/25 text-white shrink-0 inline-flex items-center"
-    >
-      Inquire
-    </a>
-    <a
-      href={ACQUISITION_MAILTO}
-      class="min-h-11 px-4 py-2.5 text-sm font-bold rounded-full gold-glow text-zinc-950 shrink-0 inline-flex items-center gap-1.5 no-underline"
-    >
-      Buy Now
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-      </svg>
-    </a>
   </div>
 </div>
 
 <script>
   const bar = document.getElementById('sticky-cta');
-  if (bar) {
-    const toggle = () => {
-      if (window.scrollY > 420) {
-        bar.classList.remove('translate-y-full', 'opacity-0');
-      } else {
-        bar.classList.add('translate-y-full', 'opacity-0');
-      }
+  const hero = document.querySelector('header');
+  const hideZones = [
+    document.getElementById('inquire'),
+    document.querySelector('footer#acquire'),
+  ].filter(Boolean) as Element[];
+
+  if (bar && hero && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    let overHideZone = false;
+
+    const sync = () => {
+      const show = pastHero && !overHideZone;
+      bar.classList.toggle('translate-y-full', !show);
+      bar.toggleAttribute('inert', !show);
     };
-    toggle();
-    window.addEventListener('scroll', toggle, { passive: true });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        sync();
+      },
+      { threshold: 0 },
+    ).observe(hero);
+
+    let hiddenHits = 0;
+    const zoneObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          hiddenHits += entry.isIntersecting ? 1 : -1;
+        }
+        hiddenHits = Math.max(hiddenHits, 0);
+        overHideZone = hiddenHits > 0;
+        sync();
+      },
+      { threshold: 0 },
+    );
+    hideZones.forEach((zone) => zoneObserver.observe(zone));
+
+    sync();
   }
 </script>

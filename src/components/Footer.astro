@@ -3,67 +3,71 @@ import { ACQUISITION_MAILTO, SITE } from '../consts';
 import AcquisitionCTA from './AcquisitionCTA.astro';
 
 interface Props {
-  disclaimer: string;
+  disclaimer?: string;
 }
 
-const { disclaimer } = Astro.props;
-const year = new Date().getFullYear();
+const { disclaimer = SITE.legalNotice } = Astro.props;
 ---
 
 <footer id="acquire" class="border-t border-white/10 bg-zinc-950">
-  <div class="mx-auto max-w-screen-xl px-6 py-20">
-    <!-- Sophisticated CTA Card -->
+  <div class="mx-auto max-w-screen-xl px-4 py-16 sm:px-6 sm:py-20">
     <div class="relative overflow-hidden rounded-[2rem] border border-amber-500/25 bg-gradient-to-br from-zinc-950 via-amber-950/20 to-black p-6 sm:p-10 md:p-14">
       <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-yellow-600/10 blur-3xl" aria-hidden="true"></div>
 
-      <div class="relative grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
+      <div class="relative grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div class="min-w-0">
           <p class="mb-3 text-xs font-black uppercase tracking-[3px] text-amber-400">
             Domain acquisition
           </p>
-          <h2 class="font-display text-[clamp(1.5rem,6.5vw,2.25rem)] tracking-tight sm:text-3xl md:text-4xl lg:text-5xl text-white break-words">
-            {SITE.name} is available<br />for acquisition
+          <h2 class="font-display text-3xl tracking-tight text-white sm:text-4xl md:text-5xl">
+            {SITE.name} is for sale
           </h2>
-          <p class="mt-5 max-w-xl text-lg text-zinc-400">
-            Serious buyers and strategic acquirers: connect directly for confidential terms,
-            transfer logistics, and flexible closing options. One premium asset. One point of contact.
+          <p class="mt-5 max-w-xl text-base text-zinc-400 sm:text-lg">
+            {SITE.askingLine}. Domain-only sale closed through an escrow provider chosen by buyer and seller.
           </p>
           <p class="mt-6 font-mono text-sm text-amber-300">
-            <a href={ACQUISITION_MAILTO} class="inline-flex items-center min-h-11 hover:text-white transition-colors no-underline">
+            <a href={ACQUISITION_MAILTO} class="inline-flex items-center min-h-11 no-underline transition-colors hover:text-white">
               {SITE.acquisitionEmail}
             </a>
           </p>
         </div>
 
-        <div class="min-w-0 flex flex-col gap-4 sm:flex-row lg:flex-col xl:flex-row">
-          <AcquisitionCTA label="Request acquisition terms" variant="accent" class="w-full" icon="fa-envelope" />
-          <a
+        <div class="flex flex-col gap-3">
+          <AcquisitionCTA
+            label="Email an inquiry"
+            variant="accent"
+            class="w-full"
+            icon="envelope"
             href={ACQUISITION_MAILTO}
-            class="inline-flex w-full items-center justify-center gap-2 rounded-3xl border border-white/20 px-8 py-4 text-sm font-semibold text-zinc-300 transition hover:border-white/50 hover:text-white no-underline"
+          />
+          <a
+            href="/acquire/"
+            class="inline-flex min-h-12 w-full items-center justify-center rounded-3xl border border-white/20 px-6 py-3 text-sm font-semibold text-zinc-300 no-underline transition hover:border-white/50 hover:text-white"
           >
-            <i class="fas fa-shield-halved text-emerald-400" aria-hidden="true"></i>
-            Escrow-ready • Direct response
+            Acquisition details &amp; companion pair
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Disclaimer -->
-    <p class="mx-auto mt-12 max-w-4xl text-center text-xs leading-relaxed text-zinc-400">
+    <!-- Legal Notice -->
+    <p class="mx-auto mt-10 max-w-4xl text-center text-xs leading-relaxed text-zinc-400">
       {disclaimer}
     </p>
 
-    <!-- Footer Bottom -->
-    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-zinc-400 md:flex-row">
-      <div>&copy; {year} {SITE.name} — Premium Domain Asset</div>
-      <div class="flex gap-x-6">
-        <a href="/" class="inline-flex items-center min-h-11 hover:text-zinc-300 no-underline">Home</a>
-        <a href="#contact" class="inline-flex items-center min-h-11 hover:text-zinc-300 no-underline">Contact for Acquisition</a>
-      </div>
-      <div class="text-xs uppercase tracking-wider text-zinc-400">
-        Demonstration &amp; informational • Updated {SITE.updated}
-      </div>
+    <nav class="mt-8 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-zinc-400" aria-label="Footer">
+      <a href="/" class="inline-flex items-center min-h-10 no-underline hover:text-white">Home</a>
+      <a href="/acquire/" class="inline-flex items-center min-h-10 no-underline hover:text-white">Acquire</a>
+      <a href="/#faq" class="inline-flex items-center min-h-10 no-underline hover:text-white">FAQ</a>
+      <a href="/legal/" class="inline-flex items-center min-h-10 no-underline hover:text-white">Legal</a>
+      <a href={SITE.twin.url} class="inline-flex items-center min-h-10 no-underline text-amber-300 hover:text-white">{SITE.twin.label} ↗</a>
+      <a href={ACQUISITION_MAILTO} class="inline-flex items-center min-h-10 no-underline hover:text-white">{SITE.acquisitionEmail}</a>
+    </nav>
+
+    <div class="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-400 md:flex-row">
+      <div>&copy; 2026 {SITE.name}. All rights reserved.</div>
+      <div class="uppercase tracking-wider text-zinc-400">{SITE.askingLine}</div>
     </div>
   </div>
 </footer>
